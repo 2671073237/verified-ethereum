@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM beside exact: two-to-one Merkle pairing fiber and sibling/node recovery (formal)",
+  "claim": "For LeanVM.Protocol.Compile.beside at leanVM@b813e679, the constructor pairUp/climbLevels use to order a Merkle node beside its sibling: the two children map to (p,l,r); beside i n s = (p,l,r) iff (i,n,s) is (2p,l,r) or (2p+1,r,l), so the ordered pair fed to the parent hash has exactly two preimages; and siblingIn on the singleton pair recovers both the sibling at i and the node at the sibling index, the interface law openWith path reconstruction relies on.",
+  "novelty": "No theorem about beside exists in leanVM Statement/ at the pin (only private beside_fst in lean_vm/ guest proofs, not importable), and no open or merged verified-ethereum PR title names the beside function (checked 300 open and 300 merged titles 2026-12-13). Adjacent work covers pairUp byte consumption (#1092) and siblingIn lookup (#1022), neither states the constructor fiber census or node recovery proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean#L250",
+      "relationship": "Pinned beside/siblingIn definitions and pairUp uses; this adds the missing fiber and recovery law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1092",
+      "relationship": "pairUp byte consumption using beside; does not state its fiber."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1022",
+      "relationship": "siblingIn lookup law; lookup side, not constructor census."
+    }
+  ],
+  "research_direction": "leanVM Merkle opening wire: exact pairing distinguishability for pruned openings",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Transcript.lean",
+        "title": "Statement.Verifier.Transcript",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Source of pinned beside and siblingIn definitions.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched pinned leanVM formal/ for beside theorems (only private beside_fst in lean_vm/) and checked 300 open plus 300 merged verified-ethereum PR titles base=research on 2026-12-13; no beside-function title. Full-text neighbours #1092/#1022 disclosed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-beside-exact-fiber-sibling-recovery.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-beside-exact-fiber-sibling-recovery.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only the pairing constructor and singleton siblingIn recovery. It does not prove climbLevels hashing, openWith completeness, or Merkle soundness."
+}
