@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM cubePoint exact: fiber iff, cube injectivity, period and coordinate split (formal)",
+  "claim": "For LeanVM.Prover.cubePoint at leanVM@b813e679, the Boolean point addFull/basisTableA scatter weights are evaluated at: exact length and entry law by testBit, fiber iff (equality iff bits agree below m), period y+2^m and y%2^m invariance, injectivity on the cube y,z<2^m, and the coordinate split cubePoint (m+n) y = cubePoint m y ++ cubePoint n (y/2^m). Distinct stack positions get distinct Boolean points and alias exactly modulo 2^m.",
+  "novelty": "Upstream has only cubePoint_eq boolPoint := rfl; no fiber, period, injectivity or split law. Merged #948 uses cubePoint as a black box in the addFull entry law without characterizing it. No open or merged verified-ethereum PR title mentions cubePoint (300+300 titles checked 2026-12-13).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Whir.lean#L103",
+      "relationship": "Pinned cubePoint definition and addFull/basisTableA uses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/948",
+      "relationship": "addFull entry law using cubePoint as black box; does not characterize cubePoint."
+    }
+  ],
+  "research_direction": "WHIR dense scatter addressing: exact Boolean-point aliasing law",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Whir.lean",
+        "title": "Statement.Prover.Whir",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Source of pinned cubePoint definition.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched pinned leanVM formal/ for cubePoint theorems (only rfl to boolPoint) and 300 open plus 300 merged verified-ethereum PR titles on 2026-12-13; cubePoint 0 title hits, #948 disclosed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-cubepoint-exact-fiber-cube-injectivity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-cubepoint-exact-fiber-cube-injectivity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only the Boolean point map. It does not prove addFull table contents, eqTable evaluation, or WHIR soundness."
+}
