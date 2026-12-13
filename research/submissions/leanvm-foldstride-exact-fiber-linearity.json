@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM foldStride exact: GKR coordinate-fold entry/fiber law and linearity (formal)",
+  "claim": "For LeanVM.Prover.foldStride at leanVM@b813e679, the coordinate-binding fold gkrFold applies to each child layer every sumcheck round: unconditional exact size and entry law for arbitrary h, r and ragged t, fiber iff (two layers fold identically iff half-lengths agree and every read pair combination agrees; unread entries and the (r,-(1+r)) pair trade-off are exactly invisible), linearity in the layer (additivity and scalar homogeneity), and h=0 agreement with foldPairsA. Endpoint selection and power-of-two shape preservation follow from the entry law.",
+  "novelty": "No foldStride theorem exists in leanVM Statement/ at the pin; lean_vm/ tabInv_fold unfolds it only under a TabInv power-of-two invariant, and merged #522 uses it as a black box under layer-shape hypotheses. No open or merged verified-ethereum PR title mentions foldStride (300+300 titles and full-text search checked 2026-12-13; only hit #522, disclosed).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Gkr.lean#L46",
+      "relationship": "Pinned foldStride definition and gkrFold uses; this adds its unconditional interface law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/522",
+      "relationship": "Bus GKR completeness using foldStride as black box under shape hypotheses; no entry/fiber/linearity law."
+    }
+  ],
+  "research_direction": "Batched GKR sumcheck: exact coordinate-fold visibility and aliasing law",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Gkr.lean",
+        "title": "Statement.Prover.Gkr",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Source of pinned foldStride definition.",
+        "priority_evidence": "Pinned revision named in track policy; no foldStride theorem in Statement/."
+      }
+    ],
+    "discovery_basis": "Full-text gh search prs foldStride all states on 2026-12-13 (only merged #522) plus 300 open and 300 merged title check; grep of pinned leanVM formal/ for foldStride theorems."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-foldstride-exact-fiber-linearity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-foldstride-exact-fiber-linearity.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only the foldStride step. It does not prove gkrFold completeness/soundness, sumcheck round identities, or bus relation correctness."
+}
