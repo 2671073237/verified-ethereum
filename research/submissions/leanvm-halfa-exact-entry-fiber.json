@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM halfA exact: entry/size law, degenerate collapse, fiber iff and fold shape (formal)",
+  "claim": "For LeanVM.Prover.halfA at leanVM@b813e679, the even-lane halving used in WHIR fold rounds: exact size and entry law for arbitrary s, collapse to the empty array when s<2, the fiber iff stating exactly which lanes of full rows are visible, and the 2*t fold-shape clause. This pins down what one fold round forgets and when two rows fold identically.",
+  "novelty": "Upstream halfA lemmas are specialized to s=2^(m+1) shape hypotheses (#527/#536 use it under those hypotheses); no arbitrary-s entry law, degenerate collapse, or fiber iff exists upstream or in 300 open plus 300 merged verified-ethereum PR titles checked 2026-12-13 (halfA 0/0).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Whir.lean#L199",
+      "relationship": "Pinned halfA definition; this adds the arbitrary-s exact law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/527",
+      "relationship": "Uses halfA under shape hypotheses; does not characterize it for arbitrary s."
+    }
+  ],
+  "research_direction": "WHIR fold rounds: exact halving visibility and aliasing laws",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Whir.lean",
+        "title": "Statement.Prover.Whir",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Source of pinned halfA definition.",
+        "priority_evidence": "Pinned revision named in the track policy; definition at the cited location, no theorem stating this bundle in the pinned tree."
+      }
+    ],
+    "discovery_basis": "Searched pinned leanVM formal/ for halfA theorems (shape-specialized only) and 300 open plus 300 merged verified-ethereum PR titles on 2026-12-13; halfA 0 title hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-halfa-exact-entry-fiber.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-halfa-exact-entry-fiber.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes only halfA lane selection. It does not prove foldRoundsA correctness, WHIR soundness, or challenge weighting."
+}
