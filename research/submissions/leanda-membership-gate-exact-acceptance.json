@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "LeanDA membership gate is exact: row-orthogonality acceptance, all-challenges fallback, zero-row vacuity (formal)",
+  "claim": "For LeanDa.membershipCheck / membershipCheckOpt (the acceptance gate inside LeanDa.relationWith: cells commit to root AND pass the root's membership test) at the pinned leanVM revision, for any row count r and cells: acceptance iff every row is orthogonal to the dual codeword of the challenge (innerProduct (dualCodewordAt z) (matrixRow cells i) = 0 for all i); rejection iff some named row fails orthogonality (nothing else rejects); derived-challenge form membershipCheckOpt (some z) = membershipCheck z; no-nonce fallback membershipCheckOpt none = true iff membershipCheck passes at every challenge z, and = false iff some challenge/row pair fails; relationWith final conjunction shape (decide (d = root) && membershipCheckOpt zopt cells) = true iff d = root and the gate passes; zero-row vacuity r = 0 passes every challenge and the fallback.",
+  "novelty": "No upstream theorem characterizes the general membership gate acceptance/rejection; collision rechecked 2026-12-14: gh search prs membershipCheckOpt only open #1236 (guest Opens iff relationWith composition, does not characterize the gate itself), membershipCheck only open #1458 (exceptional z=0 collapse) and merged #78 research note, dualCodewordAt #1458/#825/#78 adjacent, daMembershipGate 0 hits. Adjacent diffs inspected in scout pass.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1236",
+      "relationship": "Exact DA composition guest Opens iff relationWith at derived challenge; composes relation, does not give gate acceptance/rejection iff, fallback taxonomy, or zero-row case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1458",
+      "relationship": "Exceptional challenge z=0 collapse to row-sum-zero; special case, not general gate characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/825",
+      "relationship": "Guest da_vector/da_weights equal pinned dualCodewordAt; implementation conformance, not acceptance characterization."
+    }
+  ],
+  "research_direction": "LeanDA data availability: exact acceptance/rejection characterization of the membership gate in relationWith",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/verified-ethereum",
+        "title": "verified-ethereum track pinned leanVM Statement.LeanDa",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned membershipCheck/membershipCheckOpt/relationWith definitions (Statement/LeanDa.lean).",
+        "priority_evidence": "Pinned revision named in track policy; no gate acceptance iff in pinned tree."
+      }
+    ],
+    "discovery_basis": "gh search prs 2026-12-14 (membershipCheckOpt/membershipCheck/dualCodewordAt/daMembershipGate) plus scout diff inspection of adjacent #1236/#1458."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanda-membership-gate-exact-acceptance.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanda-membership-gate-exact-acceptance.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Characterizes the membership gate decision only; does not prove DA soundness, Reed-Solomon decoding, Merkle commitment binding, or grind nonce security. Zero-row vacuity is a boundary fact about the gate as defined, not a claim r=0 occurs in deployment."
+}
