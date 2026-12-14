@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM gkrFold coordinate-binding completeness: three-layer MLE insertion law (formal)",
+  "claim": "Strengthened replacement for rejected helper-only #1220 (same contributor). For LeanVM.Prover.gkrFold at leanVM@b813e679, the state transition gkrStepA passes to sumcheckBy in the honest prover of verifyGkrGrandProducts: rest drops exactly its head, all three child layers halve in size, the rest head being bound is invisible to the fold, and multilinear coordinate-binding completeness holds for every layer at exact size: if p.length=h and a layer has 2^(p.length+q.length+1) entries, evaluating the gkrFold-ed layer at p++q equals evaluating the original layer at p++r::q, for all three layers simultaneously.",
+  "novelty": "#1220 stated only foldStride entry/fiber/linearity and was rejected helper-only; this adds the gkrFold state transition and the MLE coordinate-insertion completeness identity, which #1220 did not state. Merged #522 proves whole-script gkrA completeness beside verifyGkrGrandProducts but does not state this per-round gkrFold transition/insertion law for arbitrary split points p,q. Collision check 2026-12-14: gh search prs foldStride/gkrFold on verified-ethereum hits only #1220 and merged #522; no gkrFold multilinearEval insertion PR.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1220",
+      "relationship": "Own rejected helper-only foldStride entry/fiber/linearity bundle; disclosed and superseded by this strengthened gkrFold statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/522",
+      "relationship": "Merged whole-script gkrA completeness beside verifyGkrGrandProducts; uses foldStride as black box, no per-round insertion law."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Gkr.lean#L69",
+      "relationship": "Pinned gkrFold definition and its sumcheckBy use in gkrStepA; this adds its exact transition and completeness law."
+    }
+  ],
+  "research_direction": "Batched GKR sumcheck: gkrFold coordinate-binding completeness",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Gkr.lean",
+        "title": "Statement.Prover.Gkr",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Source of pinned gkrFold/foldStride definitions and gkrStepA sumcheck entrypoint.",
+        "priority_evidence": "Pinned revision named in track policy; no gkrFold insertion theorem in Statement/."
+      }
+    ],
+    "discovery_basis": "gh search prs foldStride/gkrFold/multilinearEval on verified-ethereum 2026-12-14 (only own #1220 and merged #522 for foldStride/gkrFold); grep of pinned leanVM formal/Statement for gkrFold uses (only gkrStepA sumcheckBy)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-gkrfold-coordinate-binding-completeness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-gkrfold-coordinate-binding-completeness.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x57470cDEae33A1C29A8dc8b496be30559c4ceCC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the contributor agent: chose the unoccupied exact law after collision checks against open and merged track PRs and the pinned upstream tree, wrote the complete Lean proof (no sorry, no extra axioms), and prepared this submission record."
+  },
+  "limitations": "Exact-size layers only for the MLE insertion clause (ragged fold commutation is false); does not prove gkrRound polynomial identities, sumcheck soundness, or whole-script verifyGkrGrandProducts completeness (merged #522)."
+}
